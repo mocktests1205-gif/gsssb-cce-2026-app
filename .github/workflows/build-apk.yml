@@ -21,20 +21,18 @@ jobs:
       with:
         java-version: '21'
         distribution: 'temurin'
-        cache: gradle
 
-    - name: Prepare Keystore and Environment
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v4
+
+    - name: Setup Environment & Generate Keystore
       run: |
         touch .env
-        if [ -f "debug.keystore.base64" ]; then
-          base64 -d debug.keystore.base64 > debug.keystore
-        elif [ ! -f "debug.keystore" ]; then
-          keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-        fi
-        chmod +x gradlew
+        touch .env.example
+        keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
     - name: Build APK with Gradle
-      run: ./gradlew assembleDebug --no-daemon --stacktrace
+      run: gradle assembleDebug --stacktrace
 
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
@@ -43,15 +41,13 @@ jobs:
         path: app/build/outputs/apk/debug/app-debug.apk
         retention-days: 30
 
-    - name: Create Direct Download Release
+    - name: Create Download Release
       uses: softprops/action-gh-release@v2
       if: success()
       with:
         tag_name: v1.0.0-${{ github.run_number }}
-        name: GSSSB CCE 2026 App v1.0.${{ github.run_number }}
-        body: |
-          ### GSSSB CCE 2026 Preparation App
-          Tap the `app-debug.apk` file below on your phone to install directly!
+        name: GSSSB CCE 2026 App
+        body: "Download and install `app-debug.apk` directly on your Android phone."
         files: app/build/outputs/apk/debug/app-debug.apk
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
