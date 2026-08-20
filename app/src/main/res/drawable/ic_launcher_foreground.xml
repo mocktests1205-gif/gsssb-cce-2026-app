@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Golden Shield Badge -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M54,25 C64,25 74,28 78,32 C78,54 68,73 54,83 C40,73 30,54 30,32 C34,28 44,25 54,25 Z" />
+    <!-- Inner Navy Shield Layer -->
+    <path
+        android:fillColor="#102A43"
+        android:pathData="M54,29 C62,29 70,32 74,35 C74,53 65,69 54,77 C43,69 34,53 34,35 C38,32 46,29 54,29 Z" />
+    <!-- Book / Exam Pages in White -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M39,44 C44,43 49,44 54,46 C59,44 64,43 69,44 L69,63 C64,62 59,63 54,65 C49,63 44,62 39,63 Z" />
+    <path
+        android:fillColor="#102A43"
+        android:pathData="M53,46 L55,46 L55,65 L53,65 Z" />
+    <!-- Golden Checkmark / Star in Center Top -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M54,36 L56,41 L61,41 L57,44 L59,49 L54,46 L49,49 L51,44 L47,41 L52,41 Z" />
+</vector>

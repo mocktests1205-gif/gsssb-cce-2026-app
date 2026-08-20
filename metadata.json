@@ -1,0 +1,6 @@
+{
+  "name": "CCE 2026",
+  "description": "GSSSB CCE 2026 Preliminary Examination 150-Question Full Length Mock Test Engine with Audited Gujarati & English Question Bank.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
